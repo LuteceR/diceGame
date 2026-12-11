@@ -20,7 +20,7 @@ services:
     container_name: postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: admin
+      POSTGRES_USER: diceGameDB
       POSTGRES_PASSWORD: admin
       POSTGRES_DB: diceGameDB
     ports:

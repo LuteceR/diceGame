@@ -1,3 +1,36 @@
-service Users {
-    rpc getUserData(data) returns (Feature) {}
+syntax = "proto3";
+package dices_api.users_service.v1;
+
+import "google/api/annotations.proto";
+import "models/user_models.proto";
+
+option go_package = "github.com/LuteceR/diceGame/internal/pb/dices_api";
+
+service UsersService {
+  rpc getUserInfoByIDs(getUserInfoByIDsRequest) returns (getUserInfoByIDsResponse) {
+    option (google.api.http) = {
+      post: "users/get-by-ids"
+      body: "*"
+    };
+  }
+  rpc UpsertUserInfos(UpsertStudentInfosRequest) returns (UpsertStudentInfosResponse) {
+    option (google.api.http) = {
+      post: "users/upsert"
+      body: "*"
+    };
+  }
 }
+
+message getUserInfoByIDsRequest {
+  repeated uint64 ids = 1;
+}
+
+message getUserInfoByIDsResponse {
+  repeated models.user_models.v1.UserInfoModel userInfos = 1;
+}
+
+message UpsertStudentInfosRequest {
+  repeated models.user_models.v1.UserInfoModel users = 1;
+}
+
+message UpsertStudentInfosResponse {}
