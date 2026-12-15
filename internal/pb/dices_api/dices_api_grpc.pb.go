@@ -2,9 +2,9 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             v6.33.5
-// source: dices_api/users.proto
+// source: dices_api/dices_api.proto
 
-package annotations
+package dices_api
 
 import (
 	context "context"
@@ -19,16 +19,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	UsersService_GetUserInfoByIDs_FullMethodName = "/dices_api.users_service.v1.UsersService/getUserInfoByIDs"
-	UsersService_UpsertUserInfos_FullMethodName  = "/dices_api.users_service.v1.UsersService/UpsertUserInfos"
+	UsersService_GetUserInfoByNickName_FullMethodName = "/dices_api.users_service.v1.UsersService/GetUserInfoByNickName"
+	UsersService_CreateUser_FullMethodName            = "/dices_api.users_service.v1.UsersService/CreateUser"
 )
 
 // UsersServiceClient is the client API for UsersService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type UsersServiceClient interface {
-	GetUserInfoByIDs(ctx context.Context, in *GetUserInfoByIDsRequest, opts ...grpc.CallOption) (*GetUserInfoByIDsResponse, error)
-	UpsertUserInfos(ctx context.Context, in *UpsertStudentInfosRequest, opts ...grpc.CallOption) (*UpsertStudentInfosResponse, error)
+	GetUserInfoByNickName(ctx context.Context, in *GetUserInfoByIDsRequest, opts ...grpc.CallOption) (*GetUserInfoByIDsResponse, error)
+	CreateUser(ctx context.Context, in *UpsertStudentInfosRequest, opts ...grpc.CallOption) (*UpsertStudentInfosResponse, error)
 }
 
 type usersServiceClient struct {
@@ -39,20 +39,20 @@ func NewUsersServiceClient(cc grpc.ClientConnInterface) UsersServiceClient {
 	return &usersServiceClient{cc}
 }
 
-func (c *usersServiceClient) GetUserInfoByIDs(ctx context.Context, in *GetUserInfoByIDsRequest, opts ...grpc.CallOption) (*GetUserInfoByIDsResponse, error) {
+func (c *usersServiceClient) GetUserInfoByNickName(ctx context.Context, in *GetUserInfoByIDsRequest, opts ...grpc.CallOption) (*GetUserInfoByIDsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetUserInfoByIDsResponse)
-	err := c.cc.Invoke(ctx, UsersService_GetUserInfoByIDs_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, UsersService_GetUserInfoByNickName_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *usersServiceClient) UpsertUserInfos(ctx context.Context, in *UpsertStudentInfosRequest, opts ...grpc.CallOption) (*UpsertStudentInfosResponse, error) {
+func (c *usersServiceClient) CreateUser(ctx context.Context, in *UpsertStudentInfosRequest, opts ...grpc.CallOption) (*UpsertStudentInfosResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(UpsertStudentInfosResponse)
-	err := c.cc.Invoke(ctx, UsersService_UpsertUserInfos_FullMethodName, in, out, cOpts...)
+	err := c.cc.Invoke(ctx, UsersService_CreateUser_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -63,8 +63,8 @@ func (c *usersServiceClient) UpsertUserInfos(ctx context.Context, in *UpsertStud
 // All implementations must embed UnimplementedUsersServiceServer
 // for forward compatibility.
 type UsersServiceServer interface {
-	GetUserInfoByIDs(context.Context, *GetUserInfoByIDsRequest) (*GetUserInfoByIDsResponse, error)
-	UpsertUserInfos(context.Context, *UpsertStudentInfosRequest) (*UpsertStudentInfosResponse, error)
+	GetUserInfoByNickName(context.Context, *GetUserInfoByIDsRequest) (*GetUserInfoByIDsResponse, error)
+	CreateUser(context.Context, *UpsertStudentInfosRequest) (*UpsertStudentInfosResponse, error)
 	mustEmbedUnimplementedUsersServiceServer()
 }
 
@@ -75,11 +75,11 @@ type UsersServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedUsersServiceServer struct{}
 
-func (UnimplementedUsersServiceServer) GetUserInfoByIDs(context.Context, *GetUserInfoByIDsRequest) (*GetUserInfoByIDsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetUserInfoByIDs not implemented")
+func (UnimplementedUsersServiceServer) GetUserInfoByNickName(context.Context, *GetUserInfoByIDsRequest) (*GetUserInfoByIDsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetUserInfoByNickName not implemented")
 }
-func (UnimplementedUsersServiceServer) UpsertUserInfos(context.Context, *UpsertStudentInfosRequest) (*UpsertStudentInfosResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpsertUserInfos not implemented")
+func (UnimplementedUsersServiceServer) CreateUser(context.Context, *UpsertStudentInfosRequest) (*UpsertStudentInfosResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateUser not implemented")
 }
 func (UnimplementedUsersServiceServer) mustEmbedUnimplementedUsersServiceServer() {}
 func (UnimplementedUsersServiceServer) testEmbeddedByValue()                      {}
@@ -102,38 +102,38 @@ func RegisterUsersServiceServer(s grpc.ServiceRegistrar, srv UsersServiceServer)
 	s.RegisterService(&UsersService_ServiceDesc, srv)
 }
 
-func _UsersService_GetUserInfoByIDs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UsersService_GetUserInfoByNickName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetUserInfoByIDsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(UsersServiceServer).GetUserInfoByIDs(ctx, in)
+		return srv.(UsersServiceServer).GetUserInfoByNickName(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: UsersService_GetUserInfoByIDs_FullMethodName,
+		FullMethod: UsersService_GetUserInfoByNickName_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UsersServiceServer).GetUserInfoByIDs(ctx, req.(*GetUserInfoByIDsRequest))
+		return srv.(UsersServiceServer).GetUserInfoByNickName(ctx, req.(*GetUserInfoByIDsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _UsersService_UpsertUserInfos_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _UsersService_CreateUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UpsertStudentInfosRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(UsersServiceServer).UpsertUserInfos(ctx, in)
+		return srv.(UsersServiceServer).CreateUser(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: UsersService_UpsertUserInfos_FullMethodName,
+		FullMethod: UsersService_CreateUser_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(UsersServiceServer).UpsertUserInfos(ctx, req.(*UpsertStudentInfosRequest))
+		return srv.(UsersServiceServer).CreateUser(ctx, req.(*UpsertStudentInfosRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -146,14 +146,14 @@ var UsersService_ServiceDesc = grpc.ServiceDesc{
 	HandlerType: (*UsersServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
-			MethodName: "getUserInfoByIDs",
-			Handler:    _UsersService_GetUserInfoByIDs_Handler,
+			MethodName: "GetUserInfoByNickName",
+			Handler:    _UsersService_GetUserInfoByNickName_Handler,
 		},
 		{
-			MethodName: "UpsertUserInfos",
-			Handler:    _UsersService_UpsertUserInfos_Handler,
+			MethodName: "CreateUser",
+			Handler:    _UsersService_CreateUser_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "dices_api/users.proto",
+	Metadata: "dices_api/dices_api.proto",
 }

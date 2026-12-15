@@ -4,6 +4,6 @@ package models.user_models.v1;
 option go_package = "github.com/LuteceR/diceGame/internal/pb/models";
 
 message UserInfoModel {
-  string name = 1;
+  string name = 1; // must be unic
   string description = 3;
 }

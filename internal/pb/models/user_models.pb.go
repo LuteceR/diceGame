@@ -23,8 +23,7 @@ const (
 
 type UserInfoModel struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            uint64                 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"` // must be unic
 	Description   string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -60,13 +59,6 @@ func (*UserInfoModel) Descriptor() ([]byte, []int) {
 	return file_models_user_models_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *UserInfoModel) GetId() uint64 {
-	if x != nil {
-		return x.Id
-	}
-	return 0
-}
-
 func (x *UserInfoModel) GetName() string {
 	if x != nil {
 		return x.Name
@@ -85,10 +77,9 @@ var File_models_user_models_proto protoreflect.FileDescriptor
 
 const file_models_user_models_proto_rawDesc = "" +
 	"\n" +
-	"\x18models/user_models.proto\x12\x15models.user_models.v1\"U\n" +
-	"\rUserInfoModel\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\x04R\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
+	"\x18models/user_models.proto\x12\x15models.user_models.v1\"E\n" +
+	"\rUserInfoModel\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescriptionB0Z.github.com/LuteceR/diceGame/internal/pb/modelsb\x06proto3"
 
 var (

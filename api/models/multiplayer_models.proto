@@ -1,15 +1,12 @@
 syntax = "proto3";
 package models.user_models.v1;
 
+import "models/user_models.proto";
+
 option go_package = "github.com/LuteceR/diceGame/internal/pb/models";
 
 message SessionModel {
   string id = 1; //supposed to be UUID that's gonna be generated somehow idk
-  Player player1 = 2;
-  Player player2 = 3;
-}
-
-message Player {
-  string name = 1;
-  string desc = 2;
+  UserInfoModel player1 = 2;
+  UserInfoModel player2 = 3;
 }

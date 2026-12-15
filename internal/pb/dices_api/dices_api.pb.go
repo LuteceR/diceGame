@@ -2,9 +2,9 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v6.33.5
-// source: dices_api/users.proto
+// source: dices_api/dices_api.proto
 
-package annotations
+package dices_api
 
 import (
 	models "github.com/LuteceR/diceGame/internal/pb/models"
@@ -32,7 +32,7 @@ type GetUserInfoByIDsRequest struct {
 
 func (x *GetUserInfoByIDsRequest) Reset() {
 	*x = GetUserInfoByIDsRequest{}
-	mi := &file_dices_api_users_proto_msgTypes[0]
+	mi := &file_dices_api_dices_api_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -44,7 +44,7 @@ func (x *GetUserInfoByIDsRequest) String() string {
 func (*GetUserInfoByIDsRequest) ProtoMessage() {}
 
 func (x *GetUserInfoByIDsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dices_api_users_proto_msgTypes[0]
+	mi := &file_dices_api_dices_api_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -57,7 +57,7 @@ func (x *GetUserInfoByIDsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserInfoByIDsRequest.ProtoReflect.Descriptor instead.
 func (*GetUserInfoByIDsRequest) Descriptor() ([]byte, []int) {
-	return file_dices_api_users_proto_rawDescGZIP(), []int{0}
+	return file_dices_api_dices_api_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *GetUserInfoByIDsRequest) GetIds() []uint64 {
@@ -69,14 +69,14 @@ func (x *GetUserInfoByIDsRequest) GetIds() []uint64 {
 
 type GetUserInfoByIDsResponse struct {
 	state         protoimpl.MessageState  `protogen:"open.v1"`
-	UserInfos     []*models.UserInfoModel `protobuf:"bytes,1,rep,name=userInfos,proto3" json:"userInfos,omitempty"`
+	UserInfos     []*models.UserInfoModel `protobuf:"bytes,1,rep,name=user_infos,json=userInfos,proto3" json:"user_infos,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetUserInfoByIDsResponse) Reset() {
 	*x = GetUserInfoByIDsResponse{}
-	mi := &file_dices_api_users_proto_msgTypes[1]
+	mi := &file_dices_api_dices_api_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -88,7 +88,7 @@ func (x *GetUserInfoByIDsResponse) String() string {
 func (*GetUserInfoByIDsResponse) ProtoMessage() {}
 
 func (x *GetUserInfoByIDsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dices_api_users_proto_msgTypes[1]
+	mi := &file_dices_api_dices_api_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -101,7 +101,7 @@ func (x *GetUserInfoByIDsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetUserInfoByIDsResponse.ProtoReflect.Descriptor instead.
 func (*GetUserInfoByIDsResponse) Descriptor() ([]byte, []int) {
-	return file_dices_api_users_proto_rawDescGZIP(), []int{1}
+	return file_dices_api_dices_api_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *GetUserInfoByIDsResponse) GetUserInfos() []*models.UserInfoModel {
@@ -120,7 +120,7 @@ type UpsertStudentInfosRequest struct {
 
 func (x *UpsertStudentInfosRequest) Reset() {
 	*x = UpsertStudentInfosRequest{}
-	mi := &file_dices_api_users_proto_msgTypes[2]
+	mi := &file_dices_api_dices_api_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -132,7 +132,7 @@ func (x *UpsertStudentInfosRequest) String() string {
 func (*UpsertStudentInfosRequest) ProtoMessage() {}
 
 func (x *UpsertStudentInfosRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_dices_api_users_proto_msgTypes[2]
+	mi := &file_dices_api_dices_api_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -145,7 +145,7 @@ func (x *UpsertStudentInfosRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertStudentInfosRequest.ProtoReflect.Descriptor instead.
 func (*UpsertStudentInfosRequest) Descriptor() ([]byte, []int) {
-	return file_dices_api_users_proto_rawDescGZIP(), []int{2}
+	return file_dices_api_dices_api_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *UpsertStudentInfosRequest) GetUsers() []*models.UserInfoModel {
@@ -157,13 +157,15 @@ func (x *UpsertStudentInfosRequest) GetUsers() []*models.UserInfoModel {
 
 type UpsertStudentInfosResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	IsSuccessful  bool                   `protobuf:"varint,1,opt,name=isSuccessful,proto3" json:"isSuccessful,omitempty"`
+	User          *models.UserInfoModel  `protobuf:"bytes,2,opt,name=user,proto3" json:"user,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *UpsertStudentInfosResponse) Reset() {
 	*x = UpsertStudentInfosResponse{}
-	mi := &file_dices_api_users_proto_msgTypes[3]
+	mi := &file_dices_api_dices_api_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -175,7 +177,7 @@ func (x *UpsertStudentInfosResponse) String() string {
 func (*UpsertStudentInfosResponse) ProtoMessage() {}
 
 func (x *UpsertStudentInfosResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_dices_api_users_proto_msgTypes[3]
+	mi := &file_dices_api_dices_api_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -188,79 +190,98 @@ func (x *UpsertStudentInfosResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpsertStudentInfosResponse.ProtoReflect.Descriptor instead.
 func (*UpsertStudentInfosResponse) Descriptor() ([]byte, []int) {
-	return file_dices_api_users_proto_rawDescGZIP(), []int{3}
+	return file_dices_api_dices_api_proto_rawDescGZIP(), []int{3}
 }
 
-var File_dices_api_users_proto protoreflect.FileDescriptor
+func (x *UpsertStudentInfosResponse) GetIsSuccessful() bool {
+	if x != nil {
+		return x.IsSuccessful
+	}
+	return false
+}
 
-const file_dices_api_users_proto_rawDesc = "" +
+func (x *UpsertStudentInfosResponse) GetUser() *models.UserInfoModel {
+	if x != nil {
+		return x.User
+	}
+	return nil
+}
+
+var File_dices_api_dices_api_proto protoreflect.FileDescriptor
+
+const file_dices_api_dices_api_proto_rawDesc = "" +
 	"\n" +
-	"\x15dices_api/users.proto\x12\x1adices_api.users_service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x18models/user_models.proto\"+\n" +
-	"\x17getUserInfoByIDsRequest\x12\x10\n" +
-	"\x03ids\x18\x01 \x03(\x04R\x03ids\"^\n" +
-	"\x18getUserInfoByIDsResponse\x12B\n" +
-	"\tuserInfos\x18\x01 \x03(\v2$.models.user_models.v1.UserInfoModelR\tuserInfos\"W\n" +
+	"\x19dices_api/dices_api.proto\x12\x1adices_api.users_service.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x18models/user_models.proto\"+\n" +
+	"\x17GetUserInfoByIDsRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\x04R\x03ids\"_\n" +
+	"\x18GetUserInfoByIDsResponse\x12C\n" +
+	"\n" +
+	"user_infos\x18\x01 \x03(\v2$.models.user_models.v1.UserInfoModelR\tuserInfos\"W\n" +
 	"\x19UpsertStudentInfosRequest\x12:\n" +
-	"\x05users\x18\x01 \x03(\v2$.models.user_models.v1.UserInfoModelR\x05users\"\x1c\n" +
-	"\x1aUpsertStudentInfosResponse2\xc7\x02\n" +
-	"\fUsersService\x12\x9a\x01\n" +
-	"\x10getUserInfoByIDs\x123.dices_api.users_service.v1.getUserInfoByIDsRequest\x1a4.dices_api.users_service.v1.getUserInfoByIDsResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10users/get-by-ids\x12\x99\x01\n" +
-	"\x0fUpsertUserInfos\x125.dices_api.users_service.v1.UpsertStudentInfosRequest\x1a6.dices_api.users_service.v1.UpsertStudentInfosResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\fusers/upsertB5Z3github.com/LuteceR/diceGame/internal/pb/annotationsb\x06proto3"
+	"\x05users\x18\x01 \x03(\v2$.models.user_models.v1.UserInfoModelR\x05users\"z\n" +
+	"\x1aUpsertStudentInfosResponse\x12\"\n" +
+	"\fisSuccessful\x18\x01 \x01(\bR\fisSuccessful\x128\n" +
+	"\x04user\x18\x02 \x01(\v2$.models.user_models.v1.UserInfoModelR\x04user2\xd3\x02\n" +
+	"\fUsersService\x12\xa5\x01\n" +
+	"\x15GetUserInfoByNickName\x123.dices_api.users_service.v1.GetUserInfoByIDsRequest\x1a4.dices_api.users_service.v1.GetUserInfoByIDsResponse\"!\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/users/get-by-nickname\x12\x9a\x01\n" +
+	"\n" +
+	"CreateUser\x125.dices_api.users_service.v1.UpsertStudentInfosRequest\x1a6.dices_api.users_service.v1.UpsertStudentInfosResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/users/create-userB3Z1github.com/LuteceR/diceGame/internal/pb/dices_apib\x06proto3"
 
 var (
-	file_dices_api_users_proto_rawDescOnce sync.Once
-	file_dices_api_users_proto_rawDescData []byte
+	file_dices_api_dices_api_proto_rawDescOnce sync.Once
+	file_dices_api_dices_api_proto_rawDescData []byte
 )
 
-func file_dices_api_users_proto_rawDescGZIP() []byte {
-	file_dices_api_users_proto_rawDescOnce.Do(func() {
-		file_dices_api_users_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_dices_api_users_proto_rawDesc), len(file_dices_api_users_proto_rawDesc)))
+func file_dices_api_dices_api_proto_rawDescGZIP() []byte {
+	file_dices_api_dices_api_proto_rawDescOnce.Do(func() {
+		file_dices_api_dices_api_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_dices_api_dices_api_proto_rawDesc), len(file_dices_api_dices_api_proto_rawDesc)))
 	})
-	return file_dices_api_users_proto_rawDescData
+	return file_dices_api_dices_api_proto_rawDescData
 }
 
-var file_dices_api_users_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_dices_api_users_proto_goTypes = []any{
-	(*GetUserInfoByIDsRequest)(nil),    // 0: dices_api.users_service.v1.getUserInfoByIDsRequest
-	(*GetUserInfoByIDsResponse)(nil),   // 1: dices_api.users_service.v1.getUserInfoByIDsResponse
+var file_dices_api_dices_api_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_dices_api_dices_api_proto_goTypes = []any{
+	(*GetUserInfoByIDsRequest)(nil),    // 0: dices_api.users_service.v1.GetUserInfoByIDsRequest
+	(*GetUserInfoByIDsResponse)(nil),   // 1: dices_api.users_service.v1.GetUserInfoByIDsResponse
 	(*UpsertStudentInfosRequest)(nil),  // 2: dices_api.users_service.v1.UpsertStudentInfosRequest
 	(*UpsertStudentInfosResponse)(nil), // 3: dices_api.users_service.v1.UpsertStudentInfosResponse
 	(*models.UserInfoModel)(nil),       // 4: models.user_models.v1.UserInfoModel
 }
-var file_dices_api_users_proto_depIdxs = []int32{
-	4, // 0: dices_api.users_service.v1.getUserInfoByIDsResponse.userInfos:type_name -> models.user_models.v1.UserInfoModel
+var file_dices_api_dices_api_proto_depIdxs = []int32{
+	4, // 0: dices_api.users_service.v1.GetUserInfoByIDsResponse.user_infos:type_name -> models.user_models.v1.UserInfoModel
 	4, // 1: dices_api.users_service.v1.UpsertStudentInfosRequest.users:type_name -> models.user_models.v1.UserInfoModel
-	0, // 2: dices_api.users_service.v1.UsersService.getUserInfoByIDs:input_type -> dices_api.users_service.v1.getUserInfoByIDsRequest
-	2, // 3: dices_api.users_service.v1.UsersService.UpsertUserInfos:input_type -> dices_api.users_service.v1.UpsertStudentInfosRequest
-	1, // 4: dices_api.users_service.v1.UsersService.getUserInfoByIDs:output_type -> dices_api.users_service.v1.getUserInfoByIDsResponse
-	3, // 5: dices_api.users_service.v1.UsersService.UpsertUserInfos:output_type -> dices_api.users_service.v1.UpsertStudentInfosResponse
-	4, // [4:6] is the sub-list for method output_type
-	2, // [2:4] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	4, // 2: dices_api.users_service.v1.UpsertStudentInfosResponse.user:type_name -> models.user_models.v1.UserInfoModel
+	0, // 3: dices_api.users_service.v1.UsersService.GetUserInfoByNickName:input_type -> dices_api.users_service.v1.GetUserInfoByIDsRequest
+	2, // 4: dices_api.users_service.v1.UsersService.CreateUser:input_type -> dices_api.users_service.v1.UpsertStudentInfosRequest
+	1, // 5: dices_api.users_service.v1.UsersService.GetUserInfoByNickName:output_type -> dices_api.users_service.v1.GetUserInfoByIDsResponse
+	3, // 6: dices_api.users_service.v1.UsersService.CreateUser:output_type -> dices_api.users_service.v1.UpsertStudentInfosResponse
+	5, // [5:7] is the sub-list for method output_type
+	3, // [3:5] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
-func init() { file_dices_api_users_proto_init() }
-func file_dices_api_users_proto_init() {
-	if File_dices_api_users_proto != nil {
+func init() { file_dices_api_dices_api_proto_init() }
+func file_dices_api_dices_api_proto_init() {
+	if File_dices_api_dices_api_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_dices_api_users_proto_rawDesc), len(file_dices_api_users_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_dices_api_dices_api_proto_rawDesc), len(file_dices_api_dices_api_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_dices_api_users_proto_goTypes,
-		DependencyIndexes: file_dices_api_users_proto_depIdxs,
-		MessageInfos:      file_dices_api_users_proto_msgTypes,
+		GoTypes:           file_dices_api_dices_api_proto_goTypes,
+		DependencyIndexes: file_dices_api_dices_api_proto_depIdxs,
+		MessageInfos:      file_dices_api_dices_api_proto_msgTypes,
 	}.Build()
-	File_dices_api_users_proto = out.File
-	file_dices_api_users_proto_goTypes = nil
-	file_dices_api_users_proto_depIdxs = nil
+	File_dices_api_dices_api_proto = out.File
+	file_dices_api_dices_api_proto_goTypes = nil
+	file_dices_api_dices_api_proto_depIdxs = nil
 }

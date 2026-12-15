@@ -7,7 +7,14 @@ protoc -I ./api \
   -I ./api/google/api \
   --go_out=./internal/pb --go_opt=paths=source_relative \
   --go-grpc_out=./internal/pb --go-grpc_opt=paths=source_relative \
-  ./api/dices_api/users.proto ./api/models/user_models.proto
+  ./api/dices_api/dices_api.proto ./api/models/user_models.proto
+
+protoc -I ./api \
+  -I ./api/google/api \
+  --go_out=./internal/pb --go_opt=paths=source_relative \
+  --go-grpc_out=./internal/pb --go-grpc_opt=paths=source_relative \
+  ./api/multiplayer/multiplayer.proto ./api/models/multiplayer_models.proto
+
 
 # Генерация gRPC-Gateway
 protoc -I ./api \
@@ -15,13 +22,27 @@ protoc -I ./api \
   --grpc-gateway_out=./internal/pb \
   --grpc-gateway_opt paths=source_relative \
   --grpc-gateway_opt logtostderr=true \
-  ./api/dices_api/users.proto
+  ./api/multiplayer/multiplayer.proto
+
+protoc -I ./api \
+  -I ./api/google/api \
+  --grpc-gateway_out=./internal/pb \
+  --grpc-gateway_opt paths=source_relative \
+  --grpc-gateway_opt logtostderr=true \
+  ./api/dices_api/dices_api.proto
+
 
 # Генерация OpenAPI
 protoc -I ./api \
   -I ./api/google/api \
   --openapiv2_out=./internal/pb/swagger \
   --openapiv2_opt logtostderr=true \
-  ./api/dices_api/users.proto
+  ./api/multiplayer/multiplayer.proto
+
+protoc -I ./api \
+  -I ./api/google/api \
+  --openapiv2_out=./internal/pb/swagger \
+  --openapiv2_opt logtostderr=true \
+  ./api/dices_api/dices_api.proto
 
 echo "Success!!!"

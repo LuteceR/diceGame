@@ -7,20 +7,35 @@ import "models/user_models.proto";
 option go_package = "github.com/LuteceR/diceGame/internal/pb/multiplayer";
 
 service multiplayer {
-  rpc InitSession(GetUserInfoByIDsRequest) returns (GetUserInfoByIDsResponse) {
+  rpc InitSession(InitSessionRequest) returns (InitSessionResponse) {
     option (google.api.http) = {
-      post: "multiplayer/init"
+      post: "/multiplayer/init"
       body: "*"
     };
   }
-  rpc CloseSession(CloseSessionRequest) return (CloseSessionResponse) {
+  rpc CloseSession(CloseSessionRequest) returns (CloseSessionResponse) {
     option (google.api.http) = {
-      post: "multiplayer/close"
+      post: "/multiplayer/close"
       body: "*"
-    }
+    };
   }
 }
 
-message GetUserInfoByIDsRequest {
+message InitSessionRequest {
+  models.user_models.v1.UserInfoModel player1 = 1;
+  models.user_models.v1.UserInfoModel player2 = 2;
+}
 
+message InitSessionResponse {
+  bool isSuccessful = 1;
+  string sessionUUID = 2;
+}
+
+message CloseSessionRequest {
+  string sessionUUID = 1;
+}
+
+message CloseSessionResponse {
+  bool isSuccessful = 1;
+  string sessionUUID = 2;
 }

@@ -1,0 +1,167 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "multiplayer/multiplayer.proto",
+    "version": "version not set"
+  },
+  "tags": [
+    {
+      "name": "multiplayer"
+    }
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/multiplayer/close": {
+      "post": {
+        "operationId": "multiplayer_CloseSession",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1CloseSessionResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1CloseSessionRequest"
+            }
+          }
+        ],
+        "tags": [
+          "multiplayer"
+        ]
+      }
+    },
+    "/multiplayer/init": {
+      "post": {
+        "operationId": "multiplayer_InitSession",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/v1InitSessionResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/rpcStatus"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/v1InitSessionRequest"
+            }
+          }
+        ],
+        "tags": [
+          "multiplayer"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "rpcStatus": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    },
+    "v1CloseSessionRequest": {
+      "type": "object",
+      "properties": {
+        "sessionUUID": {
+          "type": "string"
+        }
+      }
+    },
+    "v1CloseSessionResponse": {
+      "type": "object",
+      "properties": {
+        "isSuccessful": {
+          "type": "boolean"
+        },
+        "sessionUUID": {
+          "type": "string"
+        }
+      }
+    },
+    "v1InitSessionRequest": {
+      "type": "object",
+      "properties": {
+        "player1": {
+          "$ref": "#/definitions/v1UserInfoModel"
+        },
+        "player2": {
+          "$ref": "#/definitions/v1UserInfoModel"
+        }
+      }
+    },
+    "v1InitSessionResponse": {
+      "type": "object",
+      "properties": {
+        "isSuccessful": {
+          "type": "boolean"
+        },
+        "sessionUUID": {
+          "type": "string"
+        }
+      }
+    },
+    "v1UserInfoModel": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "title": "must be unic"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
