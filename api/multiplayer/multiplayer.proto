@@ -1,0 +1,26 @@
+syntax = "proto3";
+package dices_api.users_service.v1;
+
+import "google/api/annotations.proto";
+import "models/user_models.proto";
+
+option go_package = "github.com/LuteceR/diceGame/internal/pb/multiplayer";
+
+service multiplayer {
+  rpc InitSession(GetUserInfoByIDsRequest) returns (GetUserInfoByIDsResponse) {
+    option (google.api.http) = {
+      post: "multiplayer/init"
+      body: "*"
+    };
+  }
+  rpc CloseSession(CloseSessionRequest) return (CloseSessionResponse) {
+    option (google.api.http) = {
+      post: "multiplayer/close"
+      body: "*"
+    }
+  }
+}
+
+message GetUserInfoByIDsRequest {
+
+}

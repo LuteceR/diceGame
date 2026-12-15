@@ -7,13 +7,13 @@ import "models/user_models.proto";
 option go_package = "github.com/LuteceR/diceGame/internal/pb/dices_api";
 
 service UsersService {
-  rpc getUserInfoByIDs(getUserInfoByIDsRequest) returns (getUserInfoByIDsResponse) {
+  rpc GetUserInfoByNickName(GetUserInfoByIDsRequest) returns (GetUserInfoByIDsResponse) {
     option (google.api.http) = {
       post: "users/get-by-ids"
       body: "*"
     };
   }
-  rpc UpsertUserInfos(UpsertStudentInfosRequest) returns (UpsertStudentInfosResponse) {
+  rpc CreateUser(UpsertStudentInfosRequest) returns (UpsertStudentInfosResponse) {
     option (google.api.http) = {
       post: "users/upsert"
       body: "*"
@@ -21,11 +21,11 @@ service UsersService {
   }
 }
 
-message getUserInfoByIDsRequest {
+message GetUserInfoByIDsRequest {
   repeated uint64 ids = 1;
 }
 
-message getUserInfoByIDsResponse {
+message GetUserInfoByIDsResponse {
   repeated models.user_models.v1.UserInfoModel userInfos = 1;
 }
 
